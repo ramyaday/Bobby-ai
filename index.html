@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090b12">
+  <title>BOBBY AI — Create. Build. Automate.</title>
+  <meta name="description" content="BOBBY AI — a free-first workspace for AI chat, creative tools, projects and automation planning.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><div class="brand-mark">B</div><div><strong>BOBBY AI</strong><small>by Ram Yadav</small></div></div>
+      <button class="nav active" data-view="home">⌂ <span>Dashboard</span></button>
+      <button class="nav" data-view="chat">✦ <span>AI Chat</span></button>
+      <button class="nav" data-view="studio">▣ <span>Creative Studio</span></button>
+      <button class="nav" data-view="projects">▤ <span>My Projects</span></button>
+      <button class="nav" data-view="automation">⟳ <span>Automation</span></button>
+      <button class="nav" data-view="integrations">⊞ <span>Integrations</span></button>
+      <div class="sidebar-bottom"><span class="status-dot"></span> Free-first mode <small>No paid services configured</small></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuBtn" aria-label="Toggle menu">☰</button>
+        <div><span class="eyebrow">YOUR AI WORKSPACE</span><h1 id="pageTitle">Dashboard</h1></div>
+        <div class="top-actions"><span class="free-pill">₹0 BUDGET</span><div class="avatar">RY</div></div>
+      </header>
+
+      <section class="view active" id="home">
+        <div class="hero">
+          <div class="hero-copy"><span class="eyebrow">WELCOME TO BOBBY AI</span><h2>One workspace.<br><em>Infinite ideas.</em></h2><p>Plan, create and manage your AI projects from one simple dashboard.</p><button class="primary" data-go="chat">Start a conversation <span>→</span></button></div>
+          <div class="hero-orb"><div class="orb-core">B</div><div class="orb-ring ring1"></div><div class="orb-ring ring2"></div><span class="orb-tag">CREATE · BUILD · AUTOMATE</span></div>
+        </div>
+        <div class="section-head"><div><span class="eyebrow">WORKSPACE</span><h2>What would you like to do?</h2></div><span class="muted">Free-first tools</span></div>
+        <div class="tool-grid">
+          <button class="tool-card" data-go="chat"><span class="tool-icon purple">✦</span><strong>AI Chat</strong><small>Ask questions, brainstorm and plan</small><span class="card-arrow">↗</span></button>
+          <button class="tool-card" data-go="studio"><span class="tool-icon blue">▣</span><strong>Creative Studio</strong><small>Plan images, videos, audio and reels</small><span class="card-arrow">↗</span></button>
+          <button class="tool-card" data-go="projects"><span class="tool-icon orange">▤</span><strong>Projects</strong><small>Save briefs and project notes</small><span class="card-arrow">↗</span></button>
+          <button class="tool-card" data-go="automation"><span class="tool-icon green">⟳</span><strong>Automation</strong><small>Design repeatable workflows</small><span class="card-arrow">↗</span></button>
+        </div>
+        <div class="notice"><span>ⓘ</span><div><strong>Honest free mode</strong><p>This starter website does not pretend to generate AI media. Connect a genuinely free provider later, or use local/open-source tools. No paid service is enabled.</p></div></div>
+      </section>
+
+      <section class="view" id="chat">
+        <div class="content-wrap">
+          <div class="section-head"><div><span class="eyebrow">THINK WITH BOBBY AI</span><h2>AI Chat</h2></div><span class="connection">Provider not connected</span></div>
+          <div class="chat-panel">
+            <div class="chat-welcome"><div class="large-spark">✦</div><h3>What’s on your mind?</h3><p>Write a question or project brief. Your draft stays in this browser.</p></div>
+            <div id="chatMessages" class="messages"></div>
+            <form id="chatForm" class="composer"><textarea id="chatInput" rows="2" placeholder="Ask anything or describe what you want to build…" required></textarea><button class="primary" type="submit">Save prompt ↗</button></form>
+            <p class="fineprint">AI responses are unavailable until you connect a free provider/backend. This button saves your prompt locally; it does not simulate an AI answer.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="studio">
+        <div class="section-head"><div><span class="eyebrow">CREATION WORKSPACE</span><h2>Creative Studio</h2><p class="muted">Prepare a complete brief before using a free or local generation tool.</p></div></div>
+        <div class="studio-grid">
+          <div class="studio-card"><span class="tool-icon purple">▧</span><h3>Image & Design</h3><p>Write an image prompt, thumbnail brief or poster concept.</p><button class="text-btn" data-kind="Image / Design">Create a brief →</button></div>
+          <div class="studio-card"><span class="tool-icon blue">▶</span><h3>Video & Reels</h3><p>Plan scenes, dialogue, voiceover, music and subtitles.</p><button class="text-btn" data-kind="Video / Reels">Create a brief →</button></div>
+          <div class="studio-card"><span class="tool-icon orange">♫</span><h3>Audio & Voice</h3><p>Prepare narration, dialogue and sound direction.</p><button class="text-btn" data-kind="Audio / Voice">Create a brief →</button></div>
+        </div>
+        <div class="notice"><span>ⓘ</span><div><strong>Generation status</strong><p>No media provider is connected. No image, audio or video will be claimed as generated until a real provider is connected.</p></div></div>
+      </section>
+
+      <section class="view" id="projects">
+        <div class="section-head"><div><span class="eyebrow">YOUR WORK</span><h2>My Projects</h2><p class="muted">Projects and briefs saved in this browser.</p></div><button class="primary" id="newProject">＋ New project</button></div>
+        <div id="projectList" class="project-list"></div>
+      </section>
+
+      <section class="view" id="automation">
+        <div class="section-head"><div><span class="eyebrow">WORKFLOW DESIGNER</span><h2>Automation</h2><p class="muted">Create and save workflow plans. Execution connectors are not configured.</p></div><button class="primary" id="addStep">＋ Add step</button></div>
+        <div class="workflow-panel"><div class="workflow-top"><div><strong>My workflow</strong><small>Local draft · Not running</small></div><button class="outline" id="saveWorkflow">Save workflow</button></div><div id="steps" class="steps"></div><div class="workflow-foot">⏸ Workflow execution is disabled until a real trigger and action service is connected.</div></div>
+      </section>
+
+      <section class="view" id="integrations">
+        <div class="section-head"><div><span class="eyebrow">CONNECTIONS</span><h2>Integrations</h2><p class="muted">No accounts or paid services are connected by default.</p></div></div>
+        <div class="integration-list">
+          <div class="integration"><div class="integration-logo">AI</div><div><strong>AI model provider</strong><small>Chat and reasoning</small></div><span class="not-connected">Not connected</span></div>
+          <div class="integration"><div class="integration-logo">IMG</div><div><strong>Image generation</strong><small>Image and design generation</small></div><span class="not-connected">Not connected</span></div>
+          <div class="integration"><div class="integration-logo">VID</div><div><strong>Video / Audio provider</strong><small>Video, voice and sound generation</small></div><span class="not-connected">Not connected</span></div>
+          <div class="integration"><div class="integration-logo">DB</div><div><strong>Database / Authentication</strong><small>Optional cloud sync and sign-in</small></div><span class="not-connected">Not connected</span></div>
+        </div>
+        <div class="notice"><span>🔒</span><div><strong>Security note</strong><p>Never paste private API keys into this static website. Provider keys must be stored in a secure backend or serverless secret store.</p></div></div>
+      </section>
+
+      <footer>BOBBY AI <span>·</span> Built for ideas by Ram Yadav <span>·</span> <a href="https://headless-wvthnmgmokw-princekumarrajput3-1412.wix-site-host.com" target="_blank" rel="noopener">Privacy policy</a></footer>
+    </main>
+  </div>
+  <dialog id="projectDialog"><form method="dialog" id="projectForm"><div class="dialog-head"><h3 id="dialogTitle">New project</h3><button class="close" value="cancel" aria-label="Close">×</button></div><label>Project name<input id="projectName" maxlength="80" placeholder="e.g. My first AI reel" required></label><label>Brief / notes<textarea id="projectNotes" rows="5" placeholder="Describe your idea…"></textarea></label><div class="dialog-actions"><button class="outline" value="cancel">Cancel</button><button class="primary" id="projectSave" value="default">Save project</button></div></form></dialog>
+  <script src="app.js"></script>
+</body>
+</html>
